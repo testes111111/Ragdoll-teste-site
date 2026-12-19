@@ -3,188 +3,393 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nome do Jogo — Roblox</title>
+  <title>NOME DO JOGO // Devlog Oficial</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #00b06f; /* Verde estilo Roblox */
-      --accent-hover: #00945d;
+      --bg: #0b0c0e;
+      --surface: #14161a;
+      --surface-2: #1c1f26;
+      --border: #2a2e37;
+      --text: #eceef2;
+      --muted: #8b93a1;
+      --green: #00b06f;
+      --yellow: #f5b942;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 16px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 540px;
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid #262b36;
-      border-radius: 14px;
-      padding: 24px;
+    /* Barra de aviso superior estilo status real */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(0, 176, 111, 0.15);
-      color: var(--accent);
-      font-size: 0.85rem;
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      color: var(--yellow);
     }
 
-    h1 {
-      font-size: 1.8rem;
+    .status-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--yellow);
+      border-radius: 50%;
+    }
+
+    .version {
+      font-family: monospace;
+      color: var(--muted);
+    }
+
+    /* Bloco principal */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .hero h1 {
+      font-size: 1.7rem;
+      letter-spacing: -0.5px;
       margin-bottom: 8px;
     }
 
-    p {
+    .hero p {
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
     }
 
-    .btn-play {
+    .btn-main {
       display: block;
       width: 100%;
-      text-align: center;
-      background: var(--accent);
+      background: var(--green);
       color: #fff;
+      text-align: center;
+      text-decoration: none;
       font-weight: 700;
-      font-size: 1.1rem;
-      text-decoration: none;
-      padding: 16px;
-      border-radius: 10px;
-      margin-top: 20px;
-      transition: background 0.2s;
-    }
-
-    .btn-play:hover {
-      background: var(--accent-hover);
-    }
-
-    .safe-note {
-      display: block;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    h2 {
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-    }
-
-    ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    li {
-      font-size: 0.95rem;
-      color: var(--muted);
-      padding-left: 14px;
-      border-left: 2px solid var(--accent);
-    }
-
-    li strong {
-      color: var(--text);
-    }
-
-    .links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .link-btn {
-      flex: 1;
-      text-align: center;
-      background: #222630;
-      color: var(--text);
-      text-decoration: none;
-      padding: 10px 14px;
+      padding: 14px;
       border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid #2f3542;
+      font-size: 1rem;
     }
 
-    .link-btn:hover {
-      background: #2a2f3b;
+    .btn-main:active {
+      opacity: 0.9;
+    }
+
+    .anti-scam {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Abas de navegação simples */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: #4b5262;
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Lista de progresso com barra */
+    .task {
+      margin-bottom: 14px;
+    }
+
+    .task:last-child {
+      margin-bottom: 0;
+    }
+
+    .task-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+
+    .task-head span:last-child {
+      font-family: monospace;
+      color: var(--muted);
+    }
+
+    .bar {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+    }
+
+    /* Diário de bordo (Devlog) */
+    .log-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .log-item:first-of-type {
+      padding-top: 0;
+    }
+
+    .log-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .log-date {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--green);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .log-item p {
+      font-size: 0.9rem;
+      color: #cfd4dc;
+    }
+
+    /* FAQ direto ao ponto */
+    details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    details:last-child {
+      margin-bottom: 0;
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Redes */
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .social-link {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      text-align: center;
+      padding: 11px 8px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
 
     footer {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 8px;
+      padding: 8px 0 16px;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- Cabeçalho Principal -->
-    <section class="card">
-      <span class="badge">Previsão: Fim de Fevereiro</span>
-      <h1>Nome do Seu Jogo</h1>
-      <p>Física caótica, itens de trollagem e eventos aleatórios no mapa. Acompanhe o desenvolvimento real até o lançamento.</p>
 
-      <!-- Troque o href pelo link oficial do seu jogo ou grupo no Roblox -->
-      <a href="https://roblox.com" target="_blank" rel="noopener" class="btn-play">
-        Jogar / Entrar no Grupo Roblox
+  <div class="wrap">
+    <!-- Topo estilo log de desenvolvimento -->
+    <div class="topbar">
+      <span class="status-dot">Em produção (abre em Fev)</span>
+      <span class="version">build v0.2-dev</span>
+    </div>
+
+    <!-- Cabeçalho -->
+    <section class="hero">
+      <h1>NOME DO JOGO</h1>
+      <p>Jogo de física e ragdoll no Roblox feito do zero. Sem enrolação de vídeo falso — aqui você acompanha o que já está pronto e quando abre.</p>
+      
+      <a href="https://roblox.com" target="_blank" rel="noopener" class="btn-main">
+        Entrar no Grupo do Roblox
       </a>
-      <span class="safe-note">Link direto para o domínio oficial roblox.com — sem downloads externos.</span>
+      <div class="anti-scam">Domínio oficial roblox.com • Nunca baixamos nada no seu PC/celular</div>
     </section>
 
-    <!-- Atualizações (Changelog) -->
-    <section class="card">
-      <h2>Status do Desenvolvimento</h2>
-      <ul>
-        <li><strong>Em andamento:</strong> Sistema base de Ragdoll e colisões otimizadas.</li>
-        <li><strong>Próximo passo:</strong> Loja de itens de trollagem e eventos no mapa.</li>
-        <li><strong>Lançamento:</strong> Previsto para a última semana de fevereiro.</li>
-      </ul>
-    </section>
+    <!-- Abas interativas -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('progresso', this)">Progresso</button>
+      <button class="tab-btn" onclick="openTab('devlog', this)">Diário</button>
+      <button class="tab-btn" onclick="openTab('faq', this)">Dúvidas</button>
+    </div>
 
-    <!-- Redes Oficiais -->
-    <section class="card">
-      <h2>Devlogs Oficiais</h2>
-      <div class="links">
-        <a href="https://tiktok.com" target="_blank" rel="noopener" class="link-btn">TikTok</a>
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="link-btn">YouTube</a>
-        <a href="https://roblox.com" target="_blank" rel="noopener" class="link-btn">Grupo Roblox</a>
+    <!-- Aba 1: Progresso Real -->
+    <section id="progresso" class="panel active">
+      <h2>O que já tá pronto</h2>
+      
+      <div class="task">
+        <div class="task-head">
+          <span>Física de Ragdoll e colisões</span>
+          <span>80%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 80%;"></div></div>
+      </div>
+
+      <div class="task">
+        <div class="task-head">
+          <span>Mapa principal e obstáculos</span>
+          <span>45%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 45%;"></div></div>
+      </div>
+
+      <div class="task">
+        <div class="task-head">
+          <span>Itens de trollagem e loja</span>
+          <span>30%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 30%;"></div></div>
+      </div>
+
+      <div class="task">
+        <div class="task-head">
+          <span>Testes públicos e polimento</span>
+          <span>10%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 10%;"></div></div>
       </div>
     </section>
 
+    <!-- Aba 2: Diário de atualizações -->
+    <section id="devlog" class="panel">
+      <h2>Últimas anotações</h2>
+      
+      <div class="log-item">
+        <span class="log-date">[FEV - SEMANA 1]</span>
+        <p>Retomando o projeto depois da volta às aulas. Ajustando as juntas do boneco para não bugar quando vários players batem juntos.</p>
+      </div>
+
+      <div class="log-item">
+        <span class="log-date">[PLANEJAMENTO]</span>
+        <p>Definindo os primeiros itens de empurrão e eventos do mapa com base nas ideias que vocês mandaram nos comentários.</p>
+      </div>
+    </section>
+
+    <!-- Aba 3: FAQ direto -->
+    <section id="faq" class="panel">
+      <h2>Perguntas frequentes</h2>
+      
+      <details open>
+        <summary>Quando o jogo lança de verdade?</summary>
+        <p>A previsão é abrir a primeira versão jogável no fim de fevereiro. Se precisar adiar por causa de algum bug grave, eu aviso aqui e nos vídeos.</p>
+      </details>
+
+      <details>
+        <summary>Vai rodar no celular fraco?</summary>
+        <p>Sim. Estou mantendo o mapa leve e sem excesso de peças soltas justamente para não travar no mobile nem em PC de entrada.</p>
+      </details>
+
+      <details>
+        <summary>Como mando ideia de item ou evento?</summary>
+        <p>Comenta nos vídeos do TikTok ou YouTube Shorts. As melhores ideias viram vídeo e entram no jogo.</p>
+      </details>
+    </section>
+
+    <!-- Links das redes -->
+    <div class="socials">
+      <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-link">TikTok</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link">YouTube</a>
+      <a href="https://roblox.com" target="_blank" rel="noopener" class="social-link">Roblox</a>
+    </div>
+
     <footer>
-      Criado por @seuuser • Projeto independente para Roblox
+      Feito por @seuuser • Atualizado manualmente
     </footer>
-  </main>
+  </div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
 </body>
 </html>
