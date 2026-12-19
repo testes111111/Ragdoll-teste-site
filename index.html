@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nome do Jogo — Roblox</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #00b06f; /* Verde estilo Roblox */
+      --accent-hover: #00945d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #262b36;
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 176, 111, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .btn-play {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
+
+    .btn-play:hover {
+      background: var(--accent-hover);
+    }
+
+    .safe-note {
+      display: block;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    li {
+      font-size: 0.95rem;
+      color: var(--muted);
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      flex: 1;
+      text-align: center;
+      background: #222630;
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid #2f3542;
+    }
+
+    .link-btn:hover {
+      background: #2a2f3b;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Cabeçalho Principal -->
+    <section class="card">
+      <span class="badge">Previsão: Fim de Fevereiro</span>
+      <h1>Nome do Seu Jogo</h1>
+      <p>Física caótica, itens de trollagem e eventos aleatórios no mapa. Acompanhe o desenvolvimento real até o lançamento.</p>
+
+      <!-- Troque o href pelo link oficial do seu jogo ou grupo no Roblox -->
+      <a href="https://roblox.com" target="_blank" rel="noopener" class="btn-play">
+        Jogar / Entrar no Grupo Roblox
+      </a>
+      <span class="safe-note">Link direto para o domínio oficial roblox.com — sem downloads externos.</span>
+    </section>
+
+    <!-- Atualizações (Changelog) -->
+    <section class="card">
+      <h2>Status do Desenvolvimento</h2>
+      <ul>
+        <li><strong>Em andamento:</strong> Sistema base de Ragdoll e colisões otimizadas.</li>
+        <li><strong>Próximo passo:</strong> Loja de itens de trollagem e eventos no mapa.</li>
+        <li><strong>Lançamento:</strong> Previsto para a última semana de fevereiro.</li>
+      </ul>
+    </section>
+
+    <!-- Redes Oficiais -->
+    <section class="card">
+      <h2>Devlogs Oficiais</h2>
+      <div class="links">
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="link-btn">TikTok</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="link-btn">YouTube</a>
+        <a href="https://roblox.com" target="_blank" rel="noopener" class="link-btn">Grupo Roblox</a>
+      </div>
+    </section>
+
+    <footer>
+      Criado por @seuuser • Projeto independente para Roblox
+    </footer>
+  </main>
+</body>
+</html>
