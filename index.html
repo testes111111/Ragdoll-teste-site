@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOME DO JOGO // Devlog Oficial</title>
+  <title>Devlog Oficial // Roblox Ragdoll</title>
   <style>
     :root {
       --bg: #0b0c0e;
@@ -14,6 +14,7 @@
       --muted: #8b93a1;
       --green: #00b06f;
       --yellow: #f5b942;
+      --blue: #3b82f6;
     }
 
     * {
@@ -35,10 +36,22 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Barra de aviso superior estilo status real */
+    /* Banner opcional de conta de teste */
+    .test-banner {
+      display: none;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    /* Barra de aviso superior */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -91,9 +104,13 @@
       margin-bottom: 18px;
     }
 
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
     .btn-main {
-      display: block;
-      width: 100%;
+      flex: 1;
       background: var(--green);
       color: #fff;
       text-align: center;
@@ -101,11 +118,22 @@
       font-weight: 700;
       padding: 14px;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    .btn-main:active {
-      opacity: 0.9;
+    .btn-copy {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-main:active, .btn-copy:active {
+      opacity: 0.85;
     }
 
     .anti-scam {
@@ -115,7 +143,7 @@
       text-align: center;
     }
 
-    /* Abas de navegação simples */
+    /* Abas de navegação */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -158,7 +186,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Lista de progresso com barra */
+    /* Lista de progresso */
     .task {
       margin-bottom: 14px;
     }
@@ -192,7 +220,7 @@
       background: var(--green);
     }
 
-    /* Diário de bordo (Devlog) */
+    /* Diário de bordo */
     .log-item {
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
@@ -220,7 +248,7 @@
       color: #cfd4dc;
     }
 
-    /* FAQ direto ao ponto */
+    /* FAQ */
     details {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -268,128 +296,117 @@
       text-align: center;
       font-size: 0.76rem;
       color: var(--muted);
-      padding: 8px 0 16px;
+      padding: 6px 0 16px;
     }
   </style>
 </head>
 <body>
 
   <div class="wrap">
-    <!-- Topo estilo log de desenvolvimento -->
+    <!-- Aviso automático enquanto estiver na conta de teste -->
+    <div id="testBanner" class="test-banner">
+      Prévia hospedada em repositório de testes • O link oficial será atualizado em breve
+    </div>
+
+    <!-- Topo -->
     <div class="topbar">
-      <span class="status-dot">Em produção (abre em Fev)</span>
-      <span class="version">build v0.2-dev</span>
+      <span id="statusText" class="status-dot">Inicia em Fevereiro</span>
+      <span id="versionText" class="version">build v0.1-prep</span>
     </div>
 
     <!-- Cabeçalho -->
     <section class="hero">
-      <h1>NOME DO JOGO</h1>
-      <p>Jogo de física e ragdoll no Roblox feito do zero. Sem enrolação de vídeo falso — aqui você acompanha o que já está pronto e quando abre.</p>
+      <h1 id="gameTitle">RAGDOLL PROJECT</h1>
+      <p>Jogo de física e ragdoll no Roblox feito do zero. Sem enrolação de vídeo falso — aqui você acompanha o progresso real e a data de abertura.</p>
       
-      <a href="https://roblox.com" target="_blank" rel="noopener" class="btn-main">
-        Entrar no Grupo do Roblox
-      </a>
-      <div class="anti-scam">Domínio oficial roblox.com • Nunca baixamos nada no seu PC/celular</div>
+      <div class="actions">
+        <a id="btnRobloxGroup" href="https://roblox.com" target="_blank" rel="noopener" class="btn-main">
+          Entrar no Grupo do Roblox
+        </a>
+        <button id="btnCopy" class="btn-copy" onclick="copySiteLink()">Copiar link</button>
+      </div>
+      <div class="anti-scam">Domínio oficial roblox.com • Nunca pedimos senha nem downloads</div>
     </section>
 
-    <!-- Abas interativas -->
+    <!-- Abas -->
     <div class="tabs">
       <button class="tab-btn active" onclick="openTab('progresso', this)">Progresso</button>
       <button class="tab-btn" onclick="openTab('devlog', this)">Diário</button>
       <button class="tab-btn" onclick="openTab('faq', this)">Dúvidas</button>
     </div>
 
-    <!-- Aba 1: Progresso Real -->
+    <!-- Aba 1: Progresso -->
     <section id="progresso" class="panel active">
-      <h2>O que já tá pronto</h2>
+      <h2>Planejamento e etapas</h2>
       
       <div class="task">
         <div class="task-head">
-          <span>Física de Ragdoll e colisões</span>
-          <span>80%</span>
+          <span>Conceito, sistemas e ideias da comunidade</span>
+          <span>0%</span>
         </div>
-        <div class="bar"><div class="bar-fill" style="width: 80%;"></div></div>
+        <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+      </div>
+
+      <div class="task">
+        <div class="task-head">
+          <span>Física de Ragdoll e colisões</span>
+          <span>0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: 0%;"></div></div>
       </div>
 
       <div class="task">
         <div class="task-head">
           <span>Mapa principal e obstáculos</span>
-          <span>45%</span>
+          <span>0%</span>
         </div>
-        <div class="bar"><div class="bar-fill" style="width: 45%;"></div></div>
+        <div class="bar"><div class="bar-fill" style="width: 0%;"></div></div>
       </div>
 
       <div class="task">
         <div class="task-head">
           <span>Itens de trollagem e loja</span>
-          <span>30%</span>
+          <span>0%</span>
         </div>
-        <div class="bar"><div class="bar-fill" style="width: 30%;"></div></div>
-      </div>
-
-      <div class="task">
-        <div class="task-head">
-          <span>Testes públicos e polimento</span>
-          <span>10%</span>
-        </div>
-        <div class="bar"><div class="bar-fill" style="width: 10%;"></div></div>
+        <div class="bar"><div class="bar-fill" style="width: 0%;"></div></div>
       </div>
     </section>
 
-    <!-- Aba 2: Diário de atualizações -->
+    <!-- Aba 2: Diário -->
     <section id="devlog" class="panel">
       <h2>Últimas anotações</h2>
       
       <div class="log-item">
-        <span class="log-date">[FEV - SEMANA 1]</span>
-        <p>Retomando o projeto depois da volta às aulas. Ajustando as juntas do boneco para não bugar quando vários players batem juntos.</p>
-      </div>
-
-      <div class="log-item">
-        <span class="log-date">[PLANEJAMENTO]</span>
-        <p>Definindo os primeiros itens de empurrão e eventos do mapa com base nas ideias que vocês mandaram nos comentários.</p>
+        <span class="log-date">[PRÉ-PRODUÇÃO]</span>
+        <p>O desenvolvimento começa oficialmente em fevereiro, logo na volta às aulas. Por enquanto estou anotando as sugestões de itens e eventos que vocês mandam nos comentários.</p>
       </div>
     </section>
 
-    <!-- Aba 3: FAQ direto -->
+    <!-- Aba 3: FAQ -->
     <section id="faq" class="panel">
       <h2>Perguntas frequentes</h2>
       
       <details open>
-        <summary>Quando o jogo lança de verdade?</summary>
-        <p>A previsão é abrir a primeira versão jogável no fim de fevereiro. Se precisar adiar por causa de algum bug grave, eu aviso aqui e nos vídeos.</p>
+        <summary>Quando o jogo começa a ser feito?</summary>
+        <p>O desenvolvimento começa em fevereiro. Vou postando o avanço real das barras acima conforme cada sistema ficar pronto.</p>
       </details>
 
       <details>
         <summary>Vai rodar no celular fraco?</summary>
-        <p>Sim. Estou mantendo o mapa leve e sem excesso de peças soltas justamente para não travar no mobile nem em PC de entrada.</p>
+        <p>Sim. O mapa vai ser otimizado sem excesso de peças soltas para rodar liso no celular e em PCs mais simples.</p>
       </details>
 
       <details>
         <summary>Como mando ideia de item ou evento?</summary>
-        <p>Comenta nos vídeos do TikTok ou YouTube Shorts. As melhores ideias viram vídeo e entram no jogo.</p>
+        <p>Comenta nos vídeos do TikTok ou YouTube Shorts. As melhores ideias entram no jogo e viram vídeo.</p>
       </details>
     </section>
 
-    <!-- Links das redes -->
+    <!-- Redes -->
     <div class="socials">
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-link">TikTok</a>
-      <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link">YouTube</a>
-      <a href="https://roblox.com" target="_blank" rel="noopener" class="social-link">Roblox</a>
+      <a id="linkTiktok" href="https://tiktok.com" target="_blank" rel="noopener" class="social-link">TikTok</a>
+      <a id="linkYoutube" href="https://youtube.com" target="_blank" rel="noopener" class="social-link">YouTube</a>
+      <a id="linkRoblox" href="https://roblox.com" target="_blank" rel="noopener" class="social-link">Roblox</a>
     </div>
 
     <footer>
-      Feito por @seuuser • Atualizado manualmente
-    </footer>
-  </div>
-
-  <script>
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
-  </script>
-</body>
-</html>
